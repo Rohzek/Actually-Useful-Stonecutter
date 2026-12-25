@@ -1,35 +1,25 @@
-# Actually Useful Stonecutter NeoForge 1.21.1
 
-Unofficial NeoForge 1.21.1 fork of Rohzek's **Actually Useful Stonecutter**.
+Installation information
+=======
 
-This fork ports the mod from its original Forge 1.19.x codebase to NeoForge 1.21.1 while preserving the original gameplay concept: adding many missing stonecutter recipes for wood, stone, and related block families.
+This template repository can be directly cloned to get you started with a new
+mod. Simply create a new repository cloned from this one, by following the
+instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
 
-## Upstream
+Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
 
-- Original GitHub repository: <https://github.com/Rohzek/Actually-Useful-Stonecutter>
-- Original Modrinth project: <https://modrinth.com/mod/actually-useful-stonecutter>
+If at any point you are missing libraries in your IDE, or you've run into problems you can
+run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
+{this does not affect your code} and then start the process again.
 
-This repository is unofficial and is not endorsed by the original author.
+Mapping Names:
+============
+By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
+in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
+license. For the latest license text, refer to the mapping file itself, or the reference copy here:
+https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
 
-## Licensing Basis
-
-The original Modrinth project is listed as **CC0-1.0**. This fork relies on that public project listing as the basis for redistribution and modification of the mod.
-
-The upstream GitHub repository contains older licensing artifacts inherited from the Forge MDK era. To avoid hiding that history, this fork keeps the original upstream files in place and documents the publication basis here instead of implying endorsement or authorship by the original maintainer.
-
-## What Changed
-
-- Ported the build from ForgeGradle to NeoGradle for NeoForge 1.21.1
-- Updated the custom stonecutter recipe serializer to the 1.21.1 codec-based recipe API
-- Updated loader metadata from `mods.toml` to `neoforge.mods.toml`
-- Updated runtime/toolchain targets to Java 21
-
-## Building
-
-Use Java 21.
-
-```bash
-./gradlew build
-```
-
-The built jar is written to `build/libs/`.
+Additional Resources: 
+==========
+Community Documentation: https://docs.neoforged.net/  
+NeoForged Discord: https://discord.neoforged.net/

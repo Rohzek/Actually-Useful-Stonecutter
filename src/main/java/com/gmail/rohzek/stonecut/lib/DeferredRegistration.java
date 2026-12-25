@@ -18,7 +18,7 @@ public class DeferredRegistration {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<StonecutterModRecipe>> STONECUTTER_RECIPE_SERIALIZER =
             RECIPE_SERIALIZERS.register("stonecutter", StonecutterModRecipe.Serializer::new);
     public static final DeferredHolder<RecipeType<?>, RecipeType<StonecutterModRecipe>> STONECUTTER_RECIPE_TYPE =
-            RECIPE_TYPES.register("stonecutter", () -> new RecipeType<>() {
+            RECIPE_TYPES.register("stonecutter", () -> new RecipeType<StonecutterModRecipe>() {
                 @Override
                 public String toString() {
                     return Reference.MODID + ":stonecutter";
