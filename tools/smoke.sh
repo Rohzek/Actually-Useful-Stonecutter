@@ -11,18 +11,17 @@ declare -A loaded
 for difficulty in none easy normal hard; do
     printf '[General]\nisDebug = false\ndifficulty = "%s"\n' "$difficulty" > "$run/config/actuallyusefulstonecutter-common.toml"
     log="/tmp/server-$difficulty.log"
-    fifo=$(mktemp -u); mkfifo "$fifo"
-    timeout 600 ./gradlew ":$mc:runServer" --console=plain < "$fifo" > "$log" 2>&1 &
+    timeout 600 ./gradlew ":$mc:runServer" --console=plain > "$log" 2>&1 &
     pid=$!
-    exec 3> "$fifo"
     until grep -q 'Done (' "$log"; do
         kill -0 "$pid" 2>/dev/null || { tail -80 "$log"; exit 1; }
         sleep 5
     done
-    echo stop >&3
-    exec 3>&-
+    # Recipes are loaded by now; this is a throwaway world, so just end the server process
+    pkill -f 'net.neoforged.devlaunch.Main' || true
     wait "$pid" || true
-    rm "$fifo"
+    while pgrep -f 'net.neoforged.devlaunch.Main' > /dev/null; do sleep 2; done
+    rm -rf "$run/world"
     if grep -E -A3 "(Parsing error loading recipe|Couldn't parse data file).*actuallyusefulstonecutter" "$log"; then exit 1; fi
     loaded[$difficulty]=$(grep -oE 'Loaded [0-9]+ recipes' "$log" | head -1 | grep -oE '[0-9]+')
     echo "$mc $difficulty: ${loaded[$difficulty]} recipes"
