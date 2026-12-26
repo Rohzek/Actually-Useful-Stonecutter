@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Boots a dedicated server once per difficulty and checks that every recipe loads.
+# Usage: tools/smoke.sh <minecraft version>
+set -euo pipefail
+mc="$1"
+run="versions/$mc/run"
+expected=$(ls src/main/resources/data/actuallyusefulstonecutter/recipe/*_hard.json | wc -l)
+mkdir -p "$run/config"
+echo "eula=true" > "$run/eula.txt"
+declare -A loaded
+for difficulty in none easy normal hard; do
+    printf '[General]\nisDebug = false\ndifficulty = "%s"\n' "$difficulty" > "$run/config/actuallyusefulstonecutter-common.toml"
+    log="/tmp/server-$difficulty.log"
+    fifo=$(mktemp -u); mkfifo "$fifo"
+    timeout 600 ./gradlew ":$mc:runServer" --console=plain < "$fifo" > "$log" 2>&1 &
+    pid=$!
+    exec 3> "$fifo"
+    until grep -q 'Done (' "$log"; do
+        kill -0 "$pid" 2>/dev/null || { tail -80 "$log"; exit 1; }
+        sleep 5
+    done
+    echo stop >&3
+    exec 3>&-
+    wait "$pid" || true
+    rm "$fifo"
+    if grep -E -A3 "(Parsing error loading recipe|Couldn't parse data file).*actuallyusefulstonecutter" "$log"; then exit 1; fi
+    loaded[$difficulty]=$(grep -oE 'Loaded [0-9]+ recipes' "$log" | head -1 | grep -oE '[0-9]+')
+    echo "$mc $difficulty: ${loaded[$difficulty]} recipes"
+done
+for difficulty in easy normal hard; do
+    added=$(( loaded[$difficulty] - loaded[none] ))
+    [ "$added" -eq "$expected" ] || { echo "$difficulty added $added recipes, expected $expected"; exit 1; }
+done
+echo "$mc OK: $expected recipes per difficulty"
