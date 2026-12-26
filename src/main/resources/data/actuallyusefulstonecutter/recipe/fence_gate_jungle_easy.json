@@ -1,6 +1,6 @@
 {
   "type": "actuallyusefulstonecutter:stonecutter",
-  "difficulty": "noeasyrmal",
+  "difficulty": "easy",
   "count": 4,
   "ingredient": {
     "item": "minecraft:jungle_planks"

@@ -1,7 +1,7 @@
 {
   "type": "actuallyusefulstonecutter:stonecutter",
   "difficulty": "easy",
-  "count": 1,
+  "count": 8,
   "ingredient": {
     "item": "minecraft:copper_block"
   },

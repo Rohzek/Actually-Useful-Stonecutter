@@ -1,6 +1,6 @@
 {
   "type": "actuallyusefulstonecutter:stonecutter",
-  "difficulty": "normal",
+  "difficulty": "easy",
   "count": 8,
   "ingredient": {
     "item": "minecraft:mud_bricks"

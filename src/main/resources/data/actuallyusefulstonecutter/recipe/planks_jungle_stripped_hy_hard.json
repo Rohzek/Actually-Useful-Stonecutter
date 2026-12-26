@@ -1,6 +1,6 @@
 {
   "type": "actuallyusefulstonecutter:stonecutter",
-  "difficulty": "norhardal",
+  "difficulty": "hard",
   "count": 4,
   "ingredient": {
     "item": "minecraft:stripped_jungle_wood"

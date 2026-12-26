@@ -1,7 +1,7 @@
 {
   "type": "actuallyusefulstonecutter:stonecutter",
   "difficulty": "hard",
-  "count": 3,
+  "count": 2,
   "ingredient": {
     "item": "minecraft:blaze_rod"
   },

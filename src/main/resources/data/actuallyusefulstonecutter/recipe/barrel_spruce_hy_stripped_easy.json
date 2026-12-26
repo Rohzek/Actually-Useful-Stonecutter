@@ -1,6 +1,6 @@
 {
   "type": "actuallyusefulstonecutter:stonecutter",
-  "difficulty": "noeasyrmal",
+  "difficulty": "easy",
   "count": 1,
   "ingredient": {
     "item": "minecraft:stripped_spruce_wood"

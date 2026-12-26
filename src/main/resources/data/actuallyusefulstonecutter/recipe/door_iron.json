@@ -1,7 +1,7 @@
 {
   "type": "actuallyusefulstonecutter:stonecutter",
   "difficulty": "normal",
-  "count": 6,
+  "count": 4,
   "ingredient": {
     "item": "minecraft:iron_block"
   },
