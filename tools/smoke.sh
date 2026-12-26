@@ -7,13 +7,12 @@ run="versions/$mc/run"
 expected=$(ls src/main/resources/data/actuallyusefulstonecutter/recipe/*_hard.json | wc -l)
 mkdir -p "$run/config"
 echo "eula=true" > "$run/eula.txt"
-declare -A loaded
 for difficulty in none easy normal hard; do
     printf '[General]\nisDebug = false\ndifficulty = "%s"\n' "$difficulty" > "$run/config/actuallyusefulstonecutter-common.toml"
     log="/tmp/server-$difficulty.log"
     timeout 600 ./gradlew ":$mc:runServer" --console=plain > "$log" 2>&1 &
     pid=$!
-    until grep -q 'Done (' "$log"; do
+    until grep -qE 'Loaded [0-9]+ stonecutter recipes' "$log"; do
         kill -0 "$pid" 2>/dev/null || { tail -80 "$log"; exit 1; }
         sleep 5
     done
@@ -23,16 +22,10 @@ for difficulty in none easy normal hard; do
     while pgrep -f 'net.neoforged.devlaunch.Main' > /dev/null; do sleep 2; done
     rm -rf "$run/world"
     if grep -E -A3 "(Parsing error loading recipe|Couldn't parse data file).*actuallyusefulstonecutter" "$log"; then exit 1; fi
-    loaded[$difficulty]=$(grep -oE 'Loaded [0-9]+ recipes' "$log" | head -1 | grep -oE '[0-9]+' || true)
-    if [ -z "${loaded[$difficulty]}" ]; then
-        echo "No recipe count found in the server log:"
-        grep -vE 'GameLocator|Masking' "$log" | grep -E 'ERROR|FATAL|WARN.*(recipe|actuallyuseful)|Exception|Caused by|[Ll]oaded [0-9]+|Done \(' | head -60
-        exit 1
-    fi
-    echo "$mc $difficulty: ${loaded[$difficulty]} recipes"
-done
-for difficulty in easy normal hard; do
-    added=$(( loaded[$difficulty] - loaded[none] ))
-    [ "$added" -eq "$expected" ] || { echo "$difficulty added $added recipes, expected $expected"; exit 1; }
+    loaded=$(grep -oE 'Loaded [0-9]+ stonecutter recipes' "$log" | head -1 | grep -oE '[0-9]+')
+    echo "$mc $difficulty: $loaded recipes"
+    want=$expected
+    [ "$difficulty" = none ] && want=0
+    [ "$loaded" -eq "$want" ] || { echo "expected $want recipes for difficulty $difficulty"; exit 1; }
 done
 echo "$mc OK: $expected recipes per difficulty"
