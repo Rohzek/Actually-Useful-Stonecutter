@@ -26,7 +26,7 @@ for difficulty in none easy normal hard; do
     loaded[$difficulty]=$(grep -oE 'Loaded [0-9]+ recipes' "$log" | head -1 | grep -oE '[0-9]+' || true)
     if [ -z "${loaded[$difficulty]}" ]; then
         echo "No recipe count found in the server log:"
-        grep -iE 'recipe|actuallyuseful|ERROR|Exception' "$log" | head -60
+        grep -vE 'GameLocator|Masking' "$log" | grep -E 'ERROR|FATAL|WARN.*(recipe|actuallyuseful)|Exception|Caused by|[Ll]oaded [0-9]+|Done \(' | head -60
         exit 1
     fi
     echo "$mc $difficulty: ${loaded[$difficulty]} recipes"
