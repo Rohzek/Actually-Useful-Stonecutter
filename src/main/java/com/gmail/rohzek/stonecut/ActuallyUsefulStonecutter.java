@@ -18,6 +18,11 @@ public class ActuallyUsefulStonecutter {
 
     public ActuallyUsefulStonecutter(IEventBus modEventBus, ModContainer modContainer) {
         DeferredRegistration.register(modEventBus);
+        //? if >=26.3 {
+        /*// 26.3 replaced COMMON; keep the old file name so existing settings carry over
+        modContainer.registerConfig(ModConfig.Type.LOCAL, ConfigurationManager.SPEC, Reference.MODID + "-common.toml");
+        *///?} else {
         modContainer.registerConfig(ModConfig.Type.COMMON, ConfigurationManager.SPEC);
+        //?}
     }
 }
