@@ -23,7 +23,12 @@ for difficulty in none easy normal hard; do
     while pgrep -f 'net.neoforged.devlaunch.Main' > /dev/null; do sleep 2; done
     rm -rf "$run/world"
     if grep -E -A3 "(Parsing error loading recipe|Couldn't parse data file).*actuallyusefulstonecutter" "$log"; then exit 1; fi
-    loaded[$difficulty]=$(grep -oE 'Loaded [0-9]+ recipes' "$log" | head -1 | grep -oE '[0-9]+')
+    loaded[$difficulty]=$(grep -oE 'Loaded [0-9]+ recipes' "$log" | head -1 | grep -oE '[0-9]+' || true)
+    if [ -z "${loaded[$difficulty]}" ]; then
+        echo "No recipe count found in the server log:"
+        grep -iE 'recipe|actuallyuseful|ERROR|Exception' "$log" | head -60
+        exit 1
+    fi
     echo "$mc $difficulty: ${loaded[$difficulty]} recipes"
 done
 for difficulty in easy normal hard; do
